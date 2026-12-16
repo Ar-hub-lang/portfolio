@@ -1,0 +1,174 @@
+/* Entrance choreography and in-view transitions. */
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes headline {
+  0% {
+    opacity: 0;
+    transform: translateY(0.48em) skewY(5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0.1;
+    clip-path: polygon(-35% 0, 0 0, -45% 100%, -70% 100%);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 160% 0, 115% 100%, 0% 100%);
+  }
+}
+@keyframes accent {
+  from {
+    transform: scale(0) rotate(-12deg);
+  }
+  to {
+    transform: scale(1) rotate(0);
+  }
+}
+@keyframes underline {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+:root:not([data-motion='off']) {
+  scroll-behavior: smooth;
+}
+.status,
+.role,
+.meta,
+.cta,
+.remix {
+  animation: appear 0.55s var(--curve) backwards;
+}
+.name-line {
+  animation: headline 0.68s var(--curve) backwards;
+}
+.name-line + .name-line {
+  animation-delay: 0.09s;
+}
+.marks {
+  transform-origin: bottom left;
+  animation: accent 0.46s 0.54s cubic-bezier(0.31, 1.9, 0.6, 1) backwards;
+}
+.portrait {
+  animation: ink 1.08s 0.08s var(--curve) backwards;
+}
+.role {
+  animation-delay: 0.25s;
+}
+.role svg {
+  animation: underline 0.46s 0.8s var(--curve) backwards;
+}
+.cta {
+  animation-delay: 0.32s;
+}
+.meta {
+  animation-delay: 0.38s;
+}
+.remix {
+  animation-delay: 0.78s;
+}
+[data-motion='on'] .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition:
+    transform 0.84s var(--curve),
+    opacity 0.66s;
+}
+[data-motion='on'] .reveal.seen {
+  opacity: 1;
+  transform: none;
+}
+[data-motion='on'] .project:nth-child(even),
+[data-motion='on'] .bio {
+  transition-delay: 0.09s;
+}
+[data-motion='off'] *,
+[data-motion='off'] *::before,
+[data-motion='off'] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='on']) {
+    scroll-behavior: auto;
+  }
+  :root:not([data-motion='on']) * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.trail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fleck {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+}
+.spark {
+  clip-path: polygon(50% 0%, 63% 36%, 100% 50%, 64% 60%, 50% 100%, 37% 63%, 0 50%, 36% 37%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-motion='on'] .photo-wrap.seen .loop path {
+    stroke-dasharray: 400;
+    animation: draw-loop 0.96s 0.25s var(--curve) backwards;
+  }
+  @keyframes draw-loop {
+    from {
+      stroke-dashoffset: 400;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}
+
+/* A single sweep across the MRI illustration, also triggered by keyboard focus. */
+[data-motion='on'] .project:is(:hover, :focus-visible) .cover[data-scan]::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    transparent 36%,
+    #cbf6ff3d 48%,
+    #fff 49.8% 50.2%,
+    #e1fbff4a 51%,
+    transparent 55%
+  );
+  mix-blend-mode: screen;
+  animation: scan-pass 1.25s ease-in-out both;
+}
+@keyframes scan-pass {
+  from {
+    transform: translateY(-60%);
+    opacity: 0;
+  }
+  20%,
+  78% {
+    opacity: 1;
+  }
+  to {
+    transform: translateY(60%);
+    opacity: 0;
+  }
+}

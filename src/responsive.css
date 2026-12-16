@@ -1,0 +1,353 @@
+@media (max-height: 780px) and (min-width: 1001px) {
+  :root {
+    --nav: 76px;
+    --rail: 72px;
+  }
+  .hero {
+    padding-block: 24px 42px;
+  }
+  .artwork {
+    max-width: calc(100svh - 214px);
+    min-width: 440px;
+  }
+  .status {
+    margin-bottom: 20px;
+  }
+  .role {
+    margin: 17px 0 24px;
+  }
+  .meta {
+    margin-top: 23px;
+  }
+  .btn:not(.talk) {
+    min-height: 48px;
+  }
+}
+@media (min-width: 1600px) {
+  .hero {
+    min-height: min(calc(100svh - var(--nav) - var(--rail)), 900px);
+  }
+}
+@media (max-width: 1000px) {
+  .wrap {
+    width: 89%;
+  }
+  nav {
+    left: 46%;
+  }
+  .hero {
+    min-height: 0;
+    padding-block: 54px 70px;
+  }
+  .role {
+    font-size: clamp(16px, 2vw, 20px);
+  }
+  .btn {
+    min-height: 48px;
+    padding-inline: 19px;
+    gap: 11px;
+    font-size: 14px;
+  }
+  .btn.talk {
+    min-height: 44px;
+  }
+  .meta {
+    gap: 15px;
+  }
+  .place {
+    font-size: 13px;
+    padding-left: 15px;
+  }
+  .remix {
+    bottom: -5%;
+    right: -3%;
+  }
+  .shuffle {
+    width: 42px;
+    height: 42px;
+  }
+  .project-copy p {
+    font-size: 15px;
+  }
+  .history div {
+    display: flex;
+    flex-direction: column;
+  }
+  .about-layout {
+    grid-template-columns: 38% 53%;
+  }
+  .photo-wrap {
+    width: 97%;
+    margin-left: 2%;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --nav: 70px;
+    --rail: 64px;
+  }
+  .bar-actions {
+    gap: 12px;
+  }
+  .logo img {
+    width: 53px;
+  }
+  .btn.talk {
+    font-size: 13px;
+    gap: 8px;
+    min-height: 39px;
+    padding-inline: 16px;
+  }
+  .menu {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 40px;
+  }
+  .menu svg {
+    width: 27px;
+    height: 27px;
+  }
+  nav {
+    display: none;
+    left: -7%;
+    top: 100%;
+    right: -7%;
+    background: var(--paper);
+    transform: none;
+    padding: 18px 7% 32px;
+    box-shadow: 0 20px 40px #0001;
+    border-bottom: 1px solid var(--line);
+  }
+  nav.expanded {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+    animation: appear 0.35s var(--curve);
+  }
+  nav a {
+    font-size: 26px;
+    font-weight: 620;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding-block: 27px 36px;
+    align-items: center;
+  }
+  .intro {
+    display: contents;
+  }
+  .hero .status {
+    order: 1;
+    font-size: 10px;
+    margin-bottom: 23px;
+  }
+  .status i {
+    width: 7px;
+    height: 7px;
+  }
+  h1 {
+    order: 2;
+    font-size: min(16.2vw, 105px);
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1.12;
+  }
+  .name-line {
+    display: inline-block;
+  }
+  .name-line + .name-line {
+    margin: 0 0 0 0.165em;
+  }
+  .marks {
+    top: -0.24em;
+    right: -0.27em;
+    width: 0.34em;
+  }
+  .role {
+    order: 3;
+    font-size: clamp(17px, 4.65vw, 22px);
+    margin: 11px 0 21px;
+  }
+  .artwork {
+    order: 4;
+    max-width: 400px;
+    width: min(93%, 48svh);
+    min-width: min(73vw, 290px);
+    margin-bottom: 32px;
+  }
+  .cta {
+    order: 5;
+    gap: 10px;
+  }
+  .meta {
+    order: 6;
+    margin-top: 18px;
+  }
+  .remix {
+    bottom: -2%;
+    right: -5%;
+    gap: 5px;
+  }
+  .remix .hand {
+    font-size: 19px;
+  }
+  .shuffle {
+    width: 36px;
+    height: 36px;
+  }
+  .shuffle svg {
+    width: 17px;
+  }
+  .draw-arrow {
+    width: 40%;
+    top: 70%;
+    left: 23%;
+  }
+  .tech {
+    font-size: 19px;
+    gap: 9px;
+  }
+  .section {
+    padding-block: 65px;
+  }
+  h2 {
+    font-size: clamp(48px, 11.8vw, 75px);
+  }
+  .count {
+    display: none;
+  }
+  .projects {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+  .project-copy {
+    margin-top: 17px;
+  }
+  .project-copy .mono {
+    font-size: 11px;
+  }
+  .project-copy h3 {
+    margin-block: 4px;
+  }
+  .project-copy .circle {
+    width: 42px;
+    height: 42px;
+  }
+  .about-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 50px;
+  }
+  .photo-wrap {
+    width: min(67%, 324px);
+    margin: 23px 0 0;
+  }
+  .bio h2 {
+    margin-bottom: 21px;
+  }
+  .bio p {
+    font-size: 16.5px;
+  }
+  .history {
+    margin-top: 24px;
+  }
+  .skills {
+    display: block;
+  }
+  .skill-list {
+    margin-top: 28px;
+  }
+  .skill button {
+    gap: 18px;
+  }
+  .tool-wrap .tags {
+    padding-left: 0;
+  }
+  .contact-main {
+    padding: 65px 0;
+  }
+  .contact-main h2 {
+    font-size: 16vw;
+  }
+  .address {
+    gap: 10px;
+  }
+  .address > a {
+    font-size: clamp(15px, 5.2vw, 27px);
+  }
+  .copy.circle {
+    width: 35px;
+    height: 35px;
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 14px;
+    font-size: 13px;
+  }
+  .foot .social {
+    grid-row: 1;
+  }
+  .foot .top {
+    grid-row: 1;
+    grid-column: 2;
+  }
+  .foot > span {
+    grid-column: 1/-1;
+  }
+  [data-motion='on'] .project:nth-child(even) {
+    transition-delay: 0s;
+  }
+}
+@media (max-width: 370px) {
+  .btn:not(.talk) {
+    font-size: 13px;
+    min-height: 44px;
+    gap: 8px;
+    padding-inline: 15px;
+  }
+  .role {
+    font-size: 16px;
+  }
+  .count {
+    display: none;
+  }
+  .intro .meta {
+    gap: 10px;
+  }
+  .social {
+    gap: 15px;
+  }
+  .meta .place {
+    padding-left: 10px;
+  }
+}
+@media (hover: none) {
+  figure img {
+    filter: none;
+  }
+  .project:hover .cover-image {
+    transform: scale(1.008);
+  }
+}
+@media print {
+  header,
+  .remix,
+  .ribbon,
+  footer .copy,
+  .top,
+  .cta {
+    display: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,33 @@
+Arpit Kamboj | React portfolio
+===============================
+
+Install Node.js 24 with npm if needed. Get it from https://nodejs.org/
+The project also supports Node.js 20.19+ in the 20 series and 22.12+.
+Check your versions with node -v and npm -v.
+
+Unzip the download and open Terminal inside arpit-portfolio, the folder
+that contains package.json. Run these commands one at a time.
+
+npm install
+npm run dev
+
+Open the Local address printed by Vite, usually http://localhost:5173/
+Press Ctrl+C in the terminal to stop the server.
+
+You only need npm install on first use or after changing packages.
+npm reads package.json and package-lock.json automatically. The initial
+download requires internet access. No API keys or database are needed.
+
+Optional commands
+
+npm ci             Clean install using the exact package lock
+npm run build      Make a production copy in dist/
+npm run preview    Serve the latest build locally
+
+Packages installed by npm
+
+React and react-dom for the interface
+Vite and @vitejs/plugin-react for development and builds
+lucide-react and simple-icons for icons
+@fontsource-variable/inter, @fontsource/anton,
+@fontsource/ibm-plex-mono and @fontsource/caveat for local fonts
